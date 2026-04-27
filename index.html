@@ -2,154 +2,258 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-
-  <!-- 🔥 IMPORTANT FOR MOBILE -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mom Details — Interactive Form</title>
 
-  <title>Important Form 💌</title>
-
-  <!-- Excel Library -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
 
   <style>
-    * {
-      box-sizing: border-box;
-      font-family: 'Poppins', sans-serif;
-    }
-
+    * { box-sizing: border-box; font-family: 'Poppins', sans-serif; }
     body {
       margin: 0;
-      background: linear-gradient(135deg, #ffd1dc, #ffe4e1);
+      background: linear-gradient(135deg,#fff6f9 0%,#ffeef2 100%);
       min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 15px;
+      display: flex; align-items: center; justify-content: center; padding: 20px;
     }
 
     .container {
-      width: 100%;
-      max-width: 420px;
-      background: #fff;
-      padding: 20px;
-      border-radius: 18px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      width: 100%; max-width: 900px; background: #fff; border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08); padding: 22px; display: grid; gap: 18px;
+      grid-template-columns: 1fr;
     }
 
-    h2 {
-      text-align: center;
-      color: #ff4b7d;
-      margin-bottom: 5px;
-      font-size: 22px;
+    .header { grid-column: 1 / -1; text-align: center; }
+    h2 { margin: 6px 0 0; color: #ff4b7d; font-size: 22px; }
+    p.lead { margin: 0; color: #666; font-size: 14px; }
+
+    form { display: grid; gap: 10px; }
+    .row { display: flex; gap: 10px; }
+    label { font-size: 13px; color: #444; display:block; margin-bottom:6px; }
+    input[type="text"], input[type="tel"], input[type="date"], select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #eee; font-size: 14px;
+    }
+    textarea { min-height: 84px; resize: vertical; }
+
+    .small { width: 48%; }
+    .color-row { display:flex; align-items:center; gap:8px; }
+    input[type="color"] { width:44px; height:38px; padding:0; border-radius:8px; border:1px solid #ddd; }
+
+    .lang-tags { display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; }
+    .tag { background:#fff0f4; color:#c23b6c; padding:6px 8px; border-radius:999px; font-size:13px; display:flex; gap:6px; align-items:center; }
+    .tag button{ background:transparent; border:none; color:inherit; cursor:pointer; font-weight:700; }
+
+    .actions { display:flex; gap:10px; margin-top:8px; }
+    .btn { flex:1; padding:12px 14px; border-radius:10px; border:none; cursor:pointer; font-weight:600; }
+    .btn-primary { background:#ff4b7d; color:#fff; }
+    .btn-ghost { background:#fff; border:1px solid #eee; }
+
+    /* preview removed */
+
+    @media (max-width: 880px) {
+      .container { grid-template-columns: 1fr; }
     }
 
-    p {
-      text-align: center;
-      font-size: 14px;
-      color: #666;
-      margin-bottom: 15px;
-    }
-
-    input {
-      width: 100%;
-      padding: 12px;
-      margin: 8px 0;
-      border-radius: 10px;
-      border: 1px solid #ddd;
-      font-size: 15px;
-    }
-
-    input:focus {
-      border-color: #ff4b7d;
-      outline: none;
-    }
-
-    button {
-      width: 100%;
-      padding: 14px;
-      margin-top: 12px;
-      border: none;
-      border-radius: 12px;
-      background: #ff4b7d;
-      color: white;
-      font-size: 16px;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    button:hover {
-      background: #ff2e63;
-    }
-
-    button:active {
-      transform: scale(0.98);
-    }
-
-    .footer {
-      text-align: center;
-      font-size: 12px;
-      color: #aaa;
-      margin-top: 10px;
-    }
-
-    /* 💡 Extra mobile polish */
-    @media (max-width: 400px) {
-      h2 {
-        font-size: 20px;
-      }
-
-      input {
-        padding: 11px;
-      }
-    }
   </style>
 </head>
 <body>
 
 <div class="container">
-  <h2>💌 Important Form</h2>
-  <p>My mom needs your details… please fill properly 😌</p>
+  <div class="header">
+    <h2>💌 Important — Your details needed</h2>
+    <p class="lead">Fill details so my mom can know you better</p>
+  </div>
 
-  <input type="text" id="name" placeholder="Full Name">
-  <input type="text" id="father" placeholder="Father's Name">
-  <input type="text" id="mother" placeholder="Mother's Name">
-  <input type="text" id="address" placeholder="Address">
-  <input type="text" id="blood" placeholder="Blood Group">
-  <input type="tel" id="phone" placeholder="Phone Number">
+  <form id="momForm" onsubmit="event.preventDefault(); downloadExcel();">
+    <div>
+      <label>Full Name *</label>
+      <input id="name" type="text" placeholder="Full name">
+    </div>
 
-  <button onclick="submitForm()">Submit Details 💖</button>
+    <div class="row">
+      <div class="small">
+        <label>Father's Name</label>
+        <input id="father" type="text" placeholder="Father's name">
+      </div>
+      <div class="small">
+        <label>Mother's Name</label>
+        <input id="mother" type="text" placeholder="Mother's name">
+      </div>
+    </div>
 
-  <div class="footer">This is very important 😤</div>
+    <div>
+      <label>Address</label>
+      <input id="address" type="text" placeholder="Street, City, State">
+    </div>
+
+    <div class="row">
+      <div class="small">
+        <label>Phone</label>
+        <input id="phone" type="tel" placeholder="Phone number">
+      </div>
+      <div class="small">
+        <label>Blood Group</label>
+        <input id="blood" type="text" placeholder="e.g. A+">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="small">
+        <label>Education</label>
+        <select id="education">
+          <option value="">Select education</option>
+          <option>High School</option>
+          <option>Bachelor's</option>
+          <option>Master's</option>
+          <option>PhD</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="small">
+        <label>Date of Birth</label>
+        <input id="dob" type="date">
+      </div>
+    </div>
+
+    <div class="row">
+      <div style="flex:1">
+        <label>Favorite Color</label>
+        <div class="color-row">
+          <input id="favColor" type="color" value="#ff4b7d">
+          <input id="favColorText" type="text" placeholder="#hex or name" style="flex:1">
+        </div>
+      </div>
+      <div style="width:140px">
+        <label>Favorite Dish</label>
+        <input id="favDish" type="text" placeholder="e.g. Biryani">
+      </div>
+    </div>
+
+    <div>
+      <label>Favorite Batman</label>
+      <input id="favBatman" type="text" placeholder="Actor or character you like">
+    </div>
+
+    <div>
+      <label>Languages you know (press Enter or comma to add)</label>
+      <input id="langInput" type="text" placeholder="Type a language and press Enter">
+      <div id="langTags" class="lang-tags" aria-live="polite"></div>
+    </div>
+
+    <div>
+      <label>What all you can make in kitchen</label>
+      <textarea id="kitchen" placeholder="List dishes or a short description"></textarea>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" type="submit">Download Excel (2-column)</button>
+      <button class="btn btn-ghost" type="button" onclick="resetForm()">Reset</button>
+    </div>
+  </form>
+
+  <!-- preview removed -->
+
 </div>
 
 <script>
-function submitForm() {
-  const name = document.getElementById("name").value;
-  const father = document.getElementById("father").value;
-  const mother = document.getElementById("mother").value;
-  const address = document.getElementById("address").value;
-  const blood = document.getElementById("blood").value;
-  const phone = document.getElementById("phone").value;
+  // Languages tags
+  const langInput = document.getElementById('langInput');
+  const langTags = document.getElementById('langTags');
+  let languages = [];
 
-  if (!name || !father || !mother || !address || !blood || !phone) {
-    alert("Please fill all details 😤");
-    return;
+  langInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ',') {
+      e.preventDefault();
+      addLanguageTag(langInput.value);
+    }
+  });
+
+  function addLanguageTag(val) {
+    if (!val) return;
+    const parts = val.split(',').map(s => s.trim()).filter(Boolean);
+    for (const p of parts) {
+      if (!languages.includes(p)) languages.push(p);
+    }
+    langInput.value = '';
+    renderLangs();
   }
 
-  const data = [
-    ["Name", "Father Name", "Mother Name", "Address", "Blood Group", "Phone"],
-    [name, father, mother, address, blood, phone]
-  ];
+  function removeLanguage(idx) {
+    languages.splice(idx,1);
+    renderLangs();
+  }
 
-  const worksheet = XLSX.utils.aoa_to_sheet(data);
-  const workbook = XLSX.utils.book_new();
+  function renderLangs(){
+    langTags.innerHTML = '';
+    languages.forEach((l, i) => {
+      const span = document.createElement('span');
+      span.className = 'tag';
+      span.innerHTML = `${escapeHtml(l)} <button type="button" onclick="removeLanguage(${i})">×</button>`;
+      langTags.appendChild(span);
+    });
+  }
 
-  XLSX.utils.book_append_sheet(workbook, worksheet, "Details");
+  // Helper to escape HTML
+  function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
-  XLSX.writeFile(workbook, "important_details.xlsx");
+  // Sync color text and picker
+  const favColor = document.getElementById('favColor');
+  const favColorText = document.getElementById('favColorText');
+  favColor.addEventListener('input', ()=> { favColorText.value = favColor.value; });
+  favColorText.addEventListener('input', ()=> { favColor.value = favColorText.value || '#ff4b7d'; });
 
-  alert("Submitted successfully 💖");
-}
+  function getFormDataPairs(){
+    const name = document.getElementById('name').value || '';
+    const father = document.getElementById('father').value || '';
+    const mother = document.getElementById('mother').value || '';
+    const address = document.getElementById('address').value || '';
+    const blood = document.getElementById('blood').value || '';
+    const phone = document.getElementById('phone').value || '';
+    const education = document.getElementById('education').value || '';
+    const dob = document.getElementById('dob').value || '';
+    const favColorVal = favColorText.value || favColor.value || '';
+    const favDish = document.getElementById('favDish').value || '';
+    const favBatman = document.getElementById('favBatman').value || '';
+    const kitchen = document.getElementById('kitchen').value || '';
+
+    const pairs = [
+      ['Field','Value'],
+      ['Full Name', name],
+      ["Father's Name", father],
+      ["Mother's Name", mother],
+      ['Address', address],
+      ['Phone', phone],
+      ['Blood Group', blood],
+      ['Education', education],
+      ['Date of Birth', dob],
+      ['Favorite Color', favColorVal],
+      ['Favorite Dish', favDish],
+      ['Favorite Batman', favBatman],
+      ['Languages', languages.join(', ')],
+      ['Kitchen (what can be made)', kitchen]
+    ];
+
+    return pairs;
+  }
+
+  function downloadExcel(){
+    const pairs = getFormDataPairs();
+    // Basic validation: at least name should be filled
+    if (!pairs[1][1]) { alert('Please enter at least the full name.'); return; }
+
+    const worksheet = XLSX.utils.aoa_to_sheet(pairs);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, 'Mom Details');
+    XLSX.writeFile(workbook, 'mom_details.xlsx');
+  }
+
+  function resetForm(){
+    document.getElementById('momForm').reset(); languages = []; renderLangs(); favColorText.value='';
+  }
+
+  // Initialize
+  renderLangs();
+
 </script>
 
 </body>
