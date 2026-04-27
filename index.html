@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <!-- 🔥 IMPORTANT FOR MOBILE -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Important Form 💌</title>
+
+  <!-- Excel Library -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #ffd1dc, #ffe4e1);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 18px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    h2 {
+      text-align: center;
+      color: #ff4b7d;
+      margin-bottom: 5px;
+      font-size: 22px;
+    }
+
+    p {
+      text-align: center;
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 15px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      font-size: 15px;
+    }
+
+    input:focus {
+      border-color: #ff4b7d;
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 12px;
+      border: none;
+      border-radius: 12px;
+      background: #ff4b7d;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #ff2e63;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #aaa;
+      margin-top: 10px;
+    }
+
+    /* 💡 Extra mobile polish */
+    @media (max-width: 400px) {
+      h2 {
+        font-size: 20px;
+      }
+
+      input {
+        padding: 11px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>💌 Important Form</h2>
+  <p>My mom needs your details… please fill properly 😌</p>
+
+  <input type="text" id="name" placeholder="Full Name">
+  <input type="text" id="father" placeholder="Father's Name">
+  <input type="text" id="mother" placeholder="Mother's Name">
+  <input type="text" id="address" placeholder="Address">
+  <input type="text" id="blood" placeholder="Blood Group">
+  <input type="tel" id="phone" placeholder="Phone Number">
+
+  <button onclick="submitForm()">Submit Details 💖</button>
+
+  <div class="footer">This is very important 😤</div>
+</div>
+
+<script>
+function submitForm() {
+  const name = document.getElementById("name").value;
+  const father = document.getElementById("father").value;
+  const mother = document.getElementById("mother").value;
+  const address = document.getElementById("address").value;
+  const blood = document.getElementById("blood").value;
+  const phone = document.getElementById("phone").value;
+
+  if (!name || !father || !mother || !address || !blood || !phone) {
+    alert("Please fill all details 😤");
+    return;
+  }
+
+  const data = [
+    ["Name", "Father Name", "Mother Name", "Address", "Blood Group", "Phone"],
+    [name, father, mother, address, blood, phone]
+  ];
+
+  const worksheet = XLSX.utils.aoa_to_sheet(data);
+  const workbook = XLSX.utils.book_new();
+
+  XLSX.utils.book_append_sheet(workbook, worksheet, "Details");
+
+  XLSX.writeFile(workbook, "important_details.xlsx");
+
+  alert("Submitted successfully 💖");
+}
+</script>
+
+</body>
+</html>
